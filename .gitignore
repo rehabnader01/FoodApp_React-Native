@@ -44,5 +44,3 @@ app-example
 
 /node_modules
 /.expo
-/src/presentation/screens/Login
-/src/presentation/hooks/useLoginLogic.js
