@@ -53,33 +53,24 @@ const SignUpScreen = () => {
         <Text style={styles.title}>Create Account</Text>
 
         <TextInput
-          style={[
-            commonStyles.input,
-            nameError ? commonStyles.inputError : null,
-          ]}
+          style={[commonStyles.input, nameError ? commonStyles.inputError : null]}
           placeholder="Full Name"
           value={name}
           onChangeText={setName}
           onBlur={validateName}
         />
-        {nameError ? (
-          <Text style={commonStyles.errorText}>{nameError}</Text>
-        ) : null}
+        {nameError ? <Text style={commonStyles.errorText}>{nameError}</Text> : null}
 
         <TextInput
-          style={[
-            commonStyles.input,
-            emailError ? commonStyles.inputError : null,
-          ]}
+          style={[commonStyles.input, emailError ? commonStyles.inputError : null]}
           placeholder="Email Address"
           value={email}
           onChangeText={setEmail}
           onBlur={validateEmail}
           keyboardType="email-address"
+          autoCapitalize="none"
         />
-        {emailError ? (
-          <Text style={commonStyles.errorText}>{emailError}</Text>
-        ) : null}
+        {emailError ? <Text style={commonStyles.errorText}>{emailError}</Text> : null}
 
         <View
           style={[
@@ -88,10 +79,7 @@ const SignUpScreen = () => {
           ]}
         >
           <TextInput
-            style={[
-              commonStyles.input,
-              { flex: 1, marginBottom: 0, borderWidth: 0 },
-            ]}
+            style={[commonStyles.input, { flex: 1, marginBottom: 0, borderWidth: 0 }]}
             placeholder="Password"
             secureTextEntry={!isPasswordVisible}
             value={password}
@@ -106,9 +94,7 @@ const SignUpScreen = () => {
             />
           </TouchableOpacity>
         </View>
-        {passwordError ? (
-          <Text style={commonStyles.errorText}>{passwordError}</Text>
-        ) : null}
+        {passwordError ? <Text style={commonStyles.errorText}>{passwordError}</Text> : null}
 
         <View
           style={[
@@ -117,10 +103,7 @@ const SignUpScreen = () => {
           ]}
         >
           <TextInput
-            style={[
-              commonStyles.input,
-              { flex: 1, marginBottom: 0, borderWidth: 0 },
-            ]}
+            style={[commonStyles.input, { flex: 1, marginBottom: 0, borderWidth: 0 }]}
             placeholder="Confirm Password"
             secureTextEntry={!isConfirmPasswordVisible}
             value={confirmPassword}
@@ -139,17 +122,19 @@ const SignUpScreen = () => {
           <Text style={commonStyles.errorText}>{confirmPasswordError}</Text>
         ) : null}
 
-        <TouchableOpacity
-          style={commonStyles.button}
-          onPress={() => handleSignUp(navigation)}
-        >
+        <TouchableOpacity style={commonStyles.button} onPress={handleSignUp}>
           <Text style={commonStyles.buttonText}>Sign Up</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity onPress={() => navigation.navigate("Login")} style={[styles.loginLink, { marginTop: 20, alignItems: "center" }]}>
-          <Text style={[styles.loginText,{ color: Colors.text, fontSize: 14 }]}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate("Login")}
+          style={[styles.loginLink, { marginTop: 20, alignItems: "center" }]}
+        >
+          <Text style={[styles.loginText, { color: Colors.text, fontSize: 14 }]}>
             Already have an account?{" "}
-            <Text style={[styles.loginBold,{ fontWeight: "bold",color: Colors.secondary }]}>Login</Text>
+            <Text style={[styles.loginBold, { fontWeight: "bold", color: Colors.secondary }]}>
+              Login
+            </Text>
           </Text>
         </TouchableOpacity>
       </ScrollView>

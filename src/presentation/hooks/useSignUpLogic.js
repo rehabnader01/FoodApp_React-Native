@@ -13,8 +13,7 @@ export const useSignUpLogic = (navigation) => {
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
 
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
-  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] =
-    useState(false);
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
 
   const validateName = () => {
     if (name.length > 0 && name.length < 3)
@@ -41,8 +40,7 @@ export const useSignUpLogic = (navigation) => {
     else setConfirmPasswordError("");
   };
 
-  const togglePasswordVisibility = () =>
-    setIsPasswordVisible(!isPasswordVisible);
+  const togglePasswordVisibility = () => setIsPasswordVisible(!isPasswordVisible);
   const toggleConfirmPasswordVisibility = () =>
     setIsConfirmPasswordVisible(!isConfirmPasswordVisible);
 
